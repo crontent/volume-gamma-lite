@@ -1,6 +1,7 @@
 package mod.crontent.datagen.providers;
 
 import mod.crontent.GammaRecordItems;
+import mod.crontent.VolumeGammaLite;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
@@ -18,22 +19,22 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class GammaVillagerTrades extends FabricDynamicRegistryProvider {
-
-    public static final ResourceKey<VillagerTrade> CLERIC_MUSIC_DISC_KENA =
-            key("cleric/emerald_music_disc_kena");
-    public static final ResourceKey<VillagerTrade> CARTOGRAPHER_MUSIC_DISC_MELANC =
-            key("cartographer/emerald_music_disc_melanc");
-    public static final ResourceKey<VillagerTrade> WANDERING_TRADER_MUSIC_DISC_KENA =
-            key("wandering_trader/emerald_music_disc_kena");
-    public static final ResourceKey<VillagerTrade> WANDERING_TRADER_MUSIC_DISC_MELANC =
-            key("wandering_trader/emerald_music_disc_melanc");
-
     public GammaVillagerTrades(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
-    private static ResourceKey<VillagerTrade> key(String path) {
-        return ResourceKey.create(Registries.VILLAGER_TRADE, Identifier.fromNamespaceAndPath("crontent", path));
+    @Override
+    protected void configure(HolderLookup.Provider registries, Entries entries) {
+        entries.addAll(registries.lookupOrThrow(Registries.VILLAGER_TRADE));
+    }
+
+    @Override
+    public String getName() {
+        return "VillagerTrades";
+    }
+
+    public static ResourceKey<VillagerTrade> create(String name) {
+        return ResourceKey.create(Registries.VILLAGER_TRADE, Identifier.fromNamespaceAndPath(VolumeGammaLite.MOD_ID, name));
     }
 
     public static void bootstrap(BootstrapContext<VillagerTrade> context) {
@@ -50,6 +51,15 @@ public class GammaVillagerTrades extends FabricDynamicRegistryProvider {
                 12, new ItemStackTemplate(GammaRecordItems.MUSIC_DISC_MELANC, 1), 1, 1, 0.2f
         ));
     }
+
+    public static final ResourceKey<VillagerTrade> CLERIC_MUSIC_DISC_KENA =
+            create("cleric/2/music_disc_kena");
+    public static final ResourceKey<VillagerTrade> CARTOGRAPHER_MUSIC_DISC_MELANC =
+            create("cartographer/2/music_disc_melanc");
+    public static final ResourceKey<VillagerTrade> WANDERING_TRADER_MUSIC_DISC_KENA =
+            create("wandering_trader/2/music_disc_kena");
+    public static final ResourceKey<VillagerTrade> WANDERING_TRADER_MUSIC_DISC_MELANC =
+            create("wandering_trader/2/music_disc_melanc");
 
     private static VillagerTrade simpleTrade(
             int emeraldCost,
@@ -70,13 +80,5 @@ public class GammaVillagerTrades extends FabricDynamicRegistryProvider {
         );
     }
 
-    @Override
-    protected void configure(HolderLookup.Provider registries, Entries entries) {
 
-    }
-
-    @Override
-    public String getName() {
-        return "VillagerTrades";
-    }
 }
