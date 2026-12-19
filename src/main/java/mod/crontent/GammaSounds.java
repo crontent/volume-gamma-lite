@@ -6,7 +6,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.JukeboxSong;
 
@@ -24,19 +24,19 @@ public class GammaSounds {
 
     //JUKEBOX KEYS
     public static final ResourceKey<JukeboxSong> WUOP =
-            ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("volume-gamma","music_disc.wuop"));
+            ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("volume-gamma","music_disc.wuop"));
     public static final ResourceKey<JukeboxSong> FLY =
-            ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("volume-gamma","music_disc.fly"));
+            ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("volume-gamma","music_disc.fly"));
     public static final ResourceKey<JukeboxSong> HARVEST =
-            ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("volume-gamma","music_disc.harvest"));
+            ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("volume-gamma","music_disc.harvest"));
     public static final ResourceKey<JukeboxSong> MELANC =
-            ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("volume-gamma","music_disc.melanc"));
+            ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("volume-gamma","music_disc.melanc"));
     public static final ResourceKey<JukeboxSong> LOOFAH =
-            ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("volume-gamma","music_disc.loofah"));
+            ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("volume-gamma","music_disc.loofah"));
     public static final ResourceKey<JukeboxSong> KENA =
-            ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("volume-gamma","music_disc.kena"));
+            ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("volume-gamma","music_disc.kena"));
     public static final ResourceKey<JukeboxSong> BLUUPY =
-            ResourceKey.create(Registries.JUKEBOX_SONG, ResourceLocation.fromNamespaceAndPath("volume-gamma","music_disc.bluupy"));
+            ResourceKey.create(Registries.JUKEBOX_SONG, Identifier.fromNamespaceAndPath("volume-gamma","music_disc.bluupy"));
 
 
 
@@ -45,7 +45,7 @@ public class GammaSounds {
     }
 
     private static SoundEvent register(String name) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("volume-gamma", name);
+        Identifier id = Identifier.fromNamespaceAndPath("volume-gamma", name);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
     }
 

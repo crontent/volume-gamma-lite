@@ -1,6 +1,9 @@
 package mod.crontent.datagen.providers;
 
-import mod.crontent.registries.GammaRecordItems;
+import mod.crontent.GammaRecordItems;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
@@ -9,12 +12,12 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.VillagerTrade;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
-public class GammaVillagerTrades {
+public class GammaVillagerTrades extends FabricDynamicRegistryProvider {
 
     public static final ResourceKey<VillagerTrade> CLERIC_MUSIC_DISC_KENA =
             key("cleric/emerald_music_disc_kena");
@@ -24,6 +27,10 @@ public class GammaVillagerTrades {
             key("wandering_trader/emerald_music_disc_kena");
     public static final ResourceKey<VillagerTrade> WANDERING_TRADER_MUSIC_DISC_MELANC =
             key("wandering_trader/emerald_music_disc_melanc");
+
+    public GammaVillagerTrades(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        super(output, registriesFuture);
+    }
 
     private static ResourceKey<VillagerTrade> key(String path) {
         return ResourceKey.create(Registries.VILLAGER_TRADE, Identifier.fromNamespaceAndPath("crontent", path));
@@ -61,5 +68,15 @@ public class GammaVillagerTrades {
                 Optional.empty(), // merchant_predicate
                 List.of()         // given_item_modifiers
         );
+    }
+
+    @Override
+    protected void configure(HolderLookup.Provider registries, Entries entries) {
+
+    }
+
+    @Override
+    public String getName() {
+        return "VillagerTrades";
     }
 }

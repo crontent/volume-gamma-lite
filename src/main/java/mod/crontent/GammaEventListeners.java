@@ -1,11 +1,11 @@
 package mod.crontent;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.advancements.critereon.EntityPredicate;
-import net.minecraft.advancements.critereon.EntityTypePredicate;
+import net.minecraft.advancements.criterion.EntityPredicate;
+import net.minecraft.advancements.criterion.EntityTypePredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.entries.TagEntry;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -18,33 +18,33 @@ public class GammaEventListeners {
 
     public static void initialize() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            HolderGetter<EntityType<?>> registryEntryLookup = registries.lookupOrThrow(Registries.ENTITY_TYPE);
+            HolderGetter<EntityType<?>> entityTypes = registries.lookupOrThrow(Registries.ENTITY_TYPE);
 
             if (source.isBuiltin()) {
-                if (ResourceLocation.withDefaultNamespace("entities/pillager").equals(key.location())) {
+                if (Identifier.withDefaultNamespace("entities/pillager").equals(key.identifier())) {
                     LootPool.Builder pool = LootPool.lootPool()
-                            .with(TagEntry.expandTag(GammaItemTags.PILLAGER_DROP_MUSIC_DISCS).build())
-                            .conditionally(
+                            .add(TagEntry.expandTag(GammaItemTags.PILLAGER_DROP_MUSIC_DISCS).build())
+                            .when(
                                     LootItemEntityPropertyCondition.hasProperties(
-                                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(EntityType.WITCH))
+                                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(entityTypes, EntityType.WITCH))
                                     ).build()
                             );
                     tableBuilder.pool(pool.build());
                 }
-                if (ResourceLocation.withDefaultNamespace( "entities/zombie_villager").equals(key.location())) {
+                if (Identifier.withDefaultNamespace( "entities/zombie_villager").equals(key.identifier())) {
                     System.out.println("Inserting to Zombei villager");
                     LootPool.Builder pool = LootPool.lootPool()
                             .setRolls(ConstantValue.exactly(1.0F))
-                            .with(TagEntry.expandTag(GammaItemTags.ZOMBIE_VILLAGER_DROP_MUSIC_DISCS).build())
-                            .conditionally(LootItemRandomChanceCondition.randomChance(.33f).build())
-                            .conditionally(
+                            .add(TagEntry.expandTag(GammaItemTags.ZOMBIE_VILLAGER_DROP_MUSIC_DISCS).build())
+                            .when(LootItemRandomChanceCondition.randomChance(.33f).build())
+                            .when(
                                     LootItemEntityPropertyCondition.hasProperties(
-                                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(EntityType.IRON_GOLEM))
+                                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(entityTypes, EntityType.IRON_GOLEM))
                                     ).build()
                             );
                     tableBuilder.pool(pool.build());
                 }
-                if (ResourceLocation.withDefaultNamespace("chests/simple_dungeon").equals(key.location())) {
+                if (Identifier.withDefaultNamespace("chests/simple_dungeon").equals(key.identifier())) {
 //                    tableBuilder.modifyPools(builder -> {
 //                        LootPool pool = builder.build();
 //                        for (LootPoolEntry entry : pool.entries) {
@@ -59,18 +59,18 @@ public class GammaEventListeners {
 //                    });
                     LootPool.Builder pool = LootPool.lootPool()
                             .setRolls(ConstantValue.exactly(1.0F))
-                            .with(TagEntry.expandTag(GammaItemTags.LOOT_CHEST_MUSIC_DISCS).build())
-                            .conditionally(LootItemRandomChanceCondition.randomChance(.02f).build());
+                            .add(TagEntry.expandTag(GammaItemTags.LOOT_CHEST_MUSIC_DISCS).build())
+                            .when(LootItemRandomChanceCondition.randomChance(.02f).build());
                     tableBuilder.pool(pool.build());
                 }
                 
-                if (key.location().getPath().contains("chests/village/village_")) {
+                if (key.identifier().getPath().contains("chests/village/village_")) {
                     //TODO: Does this actually work?
                     LootPool.Builder pool = LootPool.lootPool()
                             .setRolls(ConstantValue.exactly(1.0F))
-                            .with(TagEntry.expandTag(GammaItemTags.VILLAGE_CHEST_MUSIC_DISCS).setWeight(10).build())
-                            .with(TagEntry.expandTag(GammaItemTags.RARE_VILLAGE_CHEST_MUSIC_DISCS).setWeight(1).build())
-                            .conditionally(LootItemRandomChanceCondition.randomChance(.01f).build());
+                            .add(TagEntry.expandTag(GammaItemTags.VILLAGE_CHEST_MUSIC_DISCS).setWeight(10).build())
+                            .add(TagEntry.expandTag(GammaItemTags.RARE_VILLAGE_CHEST_MUSIC_DISCS).setWeight(1).build())
+                            .when(LootItemRandomChanceCondition.randomChance(.01f).build());
                     tableBuilder.pool(pool.build());
                 }
             }

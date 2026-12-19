@@ -15,7 +15,6 @@ public class VolumeGammaLite implements ModInitializer {
 		GammaSounds.initialize();
 		GammaRecordItems.initialize();
 		GammaItemTags.initialize();
-		GammaVillagerTrades.registerCustomTrades();
 		GammaEventListeners.initialize();
 	}
 }

@@ -1,9 +1,9 @@
 package mod.crontent.datagen.providers;
 
 import mod.crontent.GammaSounds;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -14,7 +14,7 @@ import net.minecraft.world.item.JukeboxSong;
 import java.util.concurrent.CompletableFuture;
 
 public class GammaJukeboxSongProvider extends FabricDynamicRegistryProvider {
-    public GammaJukeboxSongProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public GammaJukeboxSongProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
@@ -38,8 +38,8 @@ public class GammaJukeboxSongProvider extends FabricDynamicRegistryProvider {
             Entries entries,
             ResourceKey<JukeboxSong> key,
             SoundEvent soundEvent, int lengthInSeconds, int comparatorOutput) {
-        System.out.println("this is " + key.location());
-        entries.add(key, new JukeboxSong(Holder.direct(soundEvent), Component.translatable(Util.makeDescriptionId("jukebox_song", key.location())), lengthInSeconds, comparatorOutput));
+        System.out.println("this is " + key.identifier());
+        entries.add(key, new JukeboxSong(Holder.direct(soundEvent), Component.translatable(Util.makeDescriptionId("jukebox_song", key.identifier())), lengthInSeconds, comparatorOutput));
     }
 
 }

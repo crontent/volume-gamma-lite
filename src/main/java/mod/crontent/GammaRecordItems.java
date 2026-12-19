@@ -1,12 +1,12 @@
 package mod.crontent;
 
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.JukeboxSong;
@@ -33,25 +33,30 @@ public class GammaRecordItems {
             registerRecord("music_disc_bluupy", new Item.Properties().rarity(Rarity.RARE), GammaSounds.BLUUPY);
 
     public static void initialize() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((ig) -> ig.accept(MUSIC_DISC_WUOP));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((ig) -> ig.accept(MUSIC_DISC_FLY));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((ig) -> ig.accept(MUSIC_DISC_HARVEST));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((ig) -> ig.accept(MUSIC_DISC_MELANC));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((ig) -> ig.accept(MUSIC_DISC_LOOFAH));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((ig) -> ig.accept(MUSIC_DISC_KENA));
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((ig) -> ig.accept(MUSIC_DISC_BLUUPY));
     }
 
     public static Item registerRecord(String id, Item.Properties settings, ResourceKey<JukeboxSong> jukeboxKey){
-        return Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("volume-gamma", id),
+        ResourceKey<Item> itemKey = ResourceKey.create(
+                Registries.ITEM,
+                Identifier.fromNamespaceAndPath("volume-gamma", id)
+        );
+        return Registry.register(BuiltInRegistries.ITEM, itemKey,
                 new Item(settings
+                        .setId(itemKey)
                         .jukeboxPlayable(jukeboxKey)
                         .stacksTo(1)));
     }
