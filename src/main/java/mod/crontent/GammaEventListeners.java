@@ -1,11 +1,12 @@
 package mod.crontent;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.EntityTypePredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.predicates.entity.EntityTypePredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.storage.loot.entries.TagEntry;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -26,7 +27,7 @@ public class GammaEventListeners {
                             .add(TagEntry.expandTag(GammaItemTags.PILLAGER_DROP_MUSIC_DISCS).build())
                             .when(
                                     LootItemEntityPropertyCondition.hasProperties(
-                                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(entityTypes, EntityType.WITCH))
+                                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(entityTypes, EntityTypes.WITCH))
                                     ).build()
                             );
                     tableBuilder.pool(pool.build());
@@ -39,7 +40,7 @@ public class GammaEventListeners {
                             .when(LootItemRandomChanceCondition.randomChance(.33f).build())
                             .when(
                                     LootItemEntityPropertyCondition.hasProperties(
-                                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(entityTypes, EntityType.IRON_GOLEM))
+                                            LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().entityType(EntityTypePredicate.of(entityTypes, EntityTypes.IRON_GOLEM))
                                     ).build()
                             );
                     tableBuilder.pool(pool.build());
